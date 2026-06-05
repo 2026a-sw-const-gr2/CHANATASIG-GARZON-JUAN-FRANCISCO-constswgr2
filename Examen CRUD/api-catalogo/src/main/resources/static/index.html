@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Libros, Mangas y Comics</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="main-container">
+        <header class="header">
+            <h1 class="title">Catálogo Libros, Mangas y Comics</h1>
+            <p class="subtitle">¡Bienvenido!</p>
+        </header>
+
+        <section class="filters-container">
+            <div class="filters-main">
+                <div class="input-group">
+                    <label for="searchTerm">Buscar</label>
+                    <div class="search-wrapper">
+                        <span class="icon">🔍</span>
+                        <input type="text" id="searchTerm" placeholder="Buscar por título o autor...">
+                    </div>
+                </div>
+
+                <div class="input-group select-group">
+                    <label for="selectedType">Filtrar por</label>
+                    <select id="selectedType">
+                        <option value="Todos">Todos</option>
+                        <option value="Libro">Libro</option>
+                        <option value="Manga">Manga</option>
+                        <option value="Comic">Comic</option>
+                    </select>
+                </div>
+
+                <button id="toggleFilters" class="btn-advanced" type="button">
+                    <span>⚡</span> Filtros Avanzados
+                </button>
+            </div>
+
+            <div id="advancedFilters" class="filters-advanced hidden">
+                <div class="advanced-grid">
+                    <div class="input-group">
+                        <label for="yearFrom">Año desde</label>
+                        <input type="number" id="yearFrom" placeholder="1900">
+                    </div>
+                    <div class="input-group">
+                        <label for="yearTo">Año hasta</label>
+                        <input type="number" id="yearTo" placeholder="2026">
+                    </div>
+                    <div class="input-group">
+                        <label for="selectedGenre">Género</label>
+                        <select id="selectedGenre">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="results-container">
+            <div class="results-header">
+                <h2>Resultados (<span id="count">0</span>)</h2>
+                <div class="results-actions">
+                    <button id="refreshItems" class="btn-secondary" type="button">Actualizar</button>
+                    <button id="createItem" class="btn-new-item" type="button">+ Nuevo Item</button>
+                </div>
+            </div>
+
+            <p id="statusMessage" class="status-message info hidden"></p>
+
+            <section id="itemPanel" class="modal-overlay hidden" aria-hidden="true">
+                <div class="modal-card">
+                    <div class="modal-header">
+                        <div>
+                            <p class="modal-kicker">Crear o editar</p>
+                            <h2 id="itemFormTitle">Nuevo Item</h2>
+                        </div>
+                        <button id="closeItemModal" class="modal-close" type="button" aria-label="Cerrar formulario">×</button>
+                    </div>
+
+                    <form id="itemForm" class="item-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="itemType">Tipo de item</label>
+                                <select id="itemType" name="itemType">
+                                    <option value="Libro">Libro</option>
+                                    <option value="Manga">Manga</option>
+                                    <option value="Comic">Comic</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="itemTitle">Título</label>
+                                <input type="text" id="itemTitle" name="itemTitle" placeholder="Ej. One Piece" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="itemAuthor">Autor</label>
+                                <input type="text" id="itemAuthor" name="itemAuthor" placeholder="Ej. Eiichirō Oda" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="itemDate">Fecha de publicación</label>
+                                <input type="date" id="itemDate" name="itemDate" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="itemSynopsis">Sinopsis</label>
+                            <textarea id="itemSynopsis" name="itemSynopsis" rows="3" placeholder="Breve descripción del item"></textarea>
+                        </div>
+
+                        <div id="dynamicFields"></div>
+
+                        <div id="formMessage" class="form-message hidden" role="status" aria-live="polite"></div>
+
+                        <div class="modal-actions">
+                            <button id="cancelItemModal" class="btn-secondary" type="button">Cancelar</button>
+                            <button id="saveItemButton" class="btn-primary" type="submit">Guardar item</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <div id="gridItems" class="items-grid"></div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">📖</div>
+                <p>No se encontraron resultados</p>
+                <span>Intenta ajustar tus filtros de búsqueda</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
